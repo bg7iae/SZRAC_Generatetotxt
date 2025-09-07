@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="description" content="A类操作证考试报名材料-TXT文件填报系统 - BG7IAE">
+    <meta name="keywords" content="A类操作证, 考试报名材料, TXT文件, 填报系统, BG7IAE">
+    <title>A类操作证考试报名材料-TXT文件填报系统 - BG7IAE</title>
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .error-msg {
+            color: red;
+            display: none;
+            font-size: 12px;
+        }
+
+        /* 扩大详细地址栏的宽度 */
+        #address_detail {
+            width: 100%;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        h1 {
+            text-align: center; /* 让标题居中 */
+        }
+
+        .mainblock {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        
+        .bg7iae {
+            text-align: center;            
+            padding: 10px;
+            background-color: #1979CC;
+            color: white;
+            width: 300px;
+            border-radius: 5px;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .bg7iae:hover {
+            background-color: #002366;
+        }
+
+        .maintext {
+            border: 1px solid #ccc; /* 边框样式，1像素宽，黑色 */
+            padding: 10px 10px 10px 16px; /* 内边距，使文字与边框有一定距离 */
+            border-radius: 10px; /* 添加圆角 */
+            margin: 30px 6px 6px 6px;
+            line-height: 1.5;
+        }
+
+        .maintext p:first-child {
+            font-weight: bold; /* 第一个p元素（“填写说明：”）设置为粗体 */
+        }
+
+        .maintext p {
+            text-align: left; /* 段落左对齐 */
+            font-size: inherit; /* 继承默认字体大小 */
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>A类操作证考试报名材料TXT文件填报系统</h1>
+    <div class="mainblock">
+        <p><a class="bg7iae" href="https://new.bg7iae.com/" alt="BG7IAE博客" target="_blank">访问BG7IAE博客</a></p>
+    <div class="maintext">
+        <p>填写说明：</p>
+        <p>
+        1、除了备注以外，其他所有项目均须填写。<br>
+        2、填写完毕，检查无误之后点击“确认&下载”按钮。<br>
+        3、把文件保存到本地（不要再修改文件名和内容）。<br>
+        4、下载文件后，注意打开检查导出内容是否正确。<br>
+        5、本填写系统不校验数据真实性，请自行检查填写数据的正确性。<br>
+        6、深圳市业余无线电协会还没公布报名时间，报名材料在公布报名时间时再按报名通知的要求进行报名，不要提早发邮件（没用）。<br><br>
+        <a href="https://pd.qq.com/s/fvb27vwks" alt="点击我加入QQ频道【业余无线电家】" target="_blank">点击我加入QQ频道【业余无线电家】</a>
+        </p>
+    </div>
+    </div>
+    <form action="/download" method="post" id="mainForm">
+        身份证件号: <input type="text" name="identity" id="identity" maxlength="18" pattern="[0-9A-Za-z]{1,18}">
+        <span class="error-msg" id="identityError">请输入有效的身份证件号</span>
+        <br><br>
+        姓名: <input type="text" name="name" id="name">
+        <span class="error-msg" id="nameError">姓名不能为空</span>
+        <br><br>
+        性别: 
+        <select name="gender" id="gender">
+            <option value="男">男</option>
+            <option value="女">女</option>
+        </select>
+        <br><br>
+        出生日期: 
+        <input type="number" name="year" id="year" min="1923" max="2023" placeholder="年">.
+        <input type="number" name="month" id="month" min="1" max="12" placeholder="月">.
+        <input type="number" name="day" id="day" min="1" max="31" placeholder="日">
+        <span class="error-msg" id="birthdateError">请输入有效的出生日期</span>
+        <br><br>
+        邮寄地址省区市: 
+        <select name="province" id="province">
+            <!-- 选择或填写省份 -->
+            <option value="广东省">广东省</option>
+            <option value="otherProvince" id="otherProvinceOption">其他省份...</option>
+        </select>
+        <input type="text" id="otherProvinceInput" placeholder="请输入其他省份" style="display:none;">
+        <span class="error-msg" id="provinceError">请输入省份</span>
+        <br><br>
+        邮寄地址地市县: 
+        <select name="city" id="city">
+            <option value="深圳市">深圳市</option>
+            <option value="东莞市">东莞市</option>
+            <option value="惠州市">惠州市</option>
+            <option value="otherCity" id="otherCityOption">其他城市...</option>
+        </select>
+        <input type="text" id="otherCityInput" placeholder="请输入其他城市" style="display:none;">
+        <span class="error-msg" id="cityError">请输入城市</span>
+        <br><br>
+        邮寄地址街道门牌: <input type="text" name="address_detail" id="address_detail" placeholder="请输入XX区XX街道XX路XX号XX小区/村XX栋XX楼XX室">
+        <span class="error-msg" id="addressError">请输入有效的地址</span>
+        <br><br>
+        邮政编码: <input type="text" name="postal_code" id="postal_code" maxlength="6" pattern="[0-9]{6}">
+        <span class="error-msg" id="postalError">请输入6位邮政编码</span>
+        <br><br>
+        联系电话: <input type="text" name="phone" id="phone" maxlength="11" pattern="[0-9]{11}">
+        <span class="error-msg" id="phoneError">请输入手机号码</span>
+        <br><br>
+        电子邮箱: <input type="email" name="email" id="email" required>
+        <span class="error-msg" id="emailError">请输入有效的邮箱地址</span>
+        <br><br>
+        QQ: <input type="text" name="qq" id="qq" pattern="[0-9]{4,13}">
+        <span class="error-msg" id="qqError">请输入有效的QQ号</span>
+        <br><br>
+        备注: <textarea name="remarks" id="remarks" placeholder="请留空"></textarea>
+        <span class="error-msg" id="remarksError">备注请留空</span>
+        <br><br>
+        <input type="submit" value="确认&下载">
+    </form>
+
+    <script>
+        document.getElementById('mainForm').addEventListener('submit', function(event) {
+            let valid = true;
+
+            // 身份证件号验证
+            const identity = document.getElementById('identity').value;
+            if (!/^[0-9A-Za-z]{1,18}$/.test(identity)) {
+                document.getElementById('identityError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('identityError').style.display = 'none';
+            }
+
+            // 姓名验证
+            const name = document.getElementById('name').value;
+            if (!name.trim()) {
+                document.getElementById('nameError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+
+            // 出生日期验证
+            const year = document.getElementById('year').value;
+            const month = document.getElementById('month').value;
+            const day = document.getElementById('day').value;
+            if (!year || !month || !day) {
+                document.getElementById('birthdateError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('birthdateError').style.display = 'none';
+            }
+
+            // 省份验证
+            const province = document.getElementById('province').value;
+            if (province === "otherProvince" && !document.getElementById('otherProvinceInput').value.trim()) {
+                document.getElementById('provinceError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('provinceError').style.display = 'none';
+            }
+
+            // 城市验证
+            const city = document.getElementById('city').value;
+            if (city === "otherCity" && !document.getElementById('otherCityInput').value.trim()) {
+                document.getElementById('cityError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('cityError').style.display = 'none';
+            }
+
+            // 详细地址验证
+            const address = document.getElementById('address_detail').value;
+            if (!address.trim()) {
+                document.getElementById('addressError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('addressError').style.display = 'none';
+            }
+            
+            // 验证QQ号码
+            const qq = document.getElementById('qq').value;
+            if (!qq.trim()) {
+                document.getElementById('qqError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('qqError').style.display = 'none';
+            }
+
+            // 验证邮政编码
+            const postal_code = document.getElementById('postal_code').value;
+            if (!qq.trim()) {
+                document.getElementById('postalError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('postalError').style.display = 'none';
+            }
+
+            // 验证电话号码
+            const phone = document.getElementById('phone').value;
+            if (!qq.trim()) {
+                document.getElementById('phoneError').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('phoneError').style.display = 'none';
+            }
+
+            // 如果有任何验证失败，阻止表单提交
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+
+        document.getElementById("province").addEventListener("change", function() {
+            let otherInput = document.getElementById("otherProvinceInput");
+            if (this.value === "otherProvince") {
+                otherInput.style.display = "block";
+                otherInput.value = "";  // 清空输入框
+            } else {
+                otherInput.style.display = "none";
+            }
+        });
+
+        document.getElementById("otherProvinceInput").addEventListener("input", function() {
+            let inputValue = this.value;
+            let otherOption = document.getElementById("otherProvinceOption");
+            otherOption.textContent = inputValue;
+            otherOption.value = inputValue;  // 更新value属性
+        });
+
+        document.getElementById("city").addEventListener("change", function() {
+            let otherInput = document.getElementById("otherCityInput");
+            if (this.value === "otherCity") {
+                otherInput.style.display = "block";
+                otherInput.value = "";  // 清空输入框
+            } else {
+                otherInput.style.display = "none";
+            }
+        });
+
+        document.getElementById("otherCityInput").addEventListener("input", function() {
+            let inputValue = this.value;
+            let otherOption = document.getElementById("otherCityOption");
+            otherOption.textContent = inputValue;
+            otherOption.value = inputValue;  // 更新value属性
+        });
+
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5DWBNHCWPK"></script>
+    <script src="/static/aimoment.js"></script>
+</body>
+</html>
